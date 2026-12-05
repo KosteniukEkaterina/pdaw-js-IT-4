@@ -53,3 +53,28 @@ function checkPhone() {
   showError(phoneInput, phoneError);
   return false;
 }
+agree.addEventListener("change", function () {
+  if (agree.checked) {
+    btn.classList.remove("disabled");
+  } else {
+    btn.classList.add("disabled");
+  }
+});
+btn.addEventListener("click", function () {
+  // РќРµС‚ РіР°Р»РѕС‡РєРё: РЅРёС‡РµРіРѕ РЅРµ РґРµР»Р°РµРј
+  if (!agree.checked) {
+    return;
+  }
+const nameOk = checkName();
+  const ageOk = checkAge();
+  const phoneOk = checkPhone();
+   if (nameOk && ageOk && phoneOk) {
+    formArea.style.display = "none";
+    success.textContent =
+      "MulИ›umim! Te aИ™teptДѓm cu " + nameInput.value.trim() + " la o zi de probДѓ.";
+    success.style.display = "block";
+  }
+});
+nameInput.addEventListener("input", checkName);
+ageInput.addEventListener("input", checkAge);
+phoneInput.addEventListener("input", checkPhone);
